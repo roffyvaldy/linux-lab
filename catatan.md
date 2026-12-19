@@ -13,3 +13,10 @@
 - `tr 'a-z' 'A-Z'`: ganti karakter
 - `head -N` / `tail -N`: N baris pertama / terakhir
 - `wc -l` baris, `wc -w` kata, `grep -o` hanya bagian yang cocok
+
+## Lanjutan
+- `sed -n '8p'`, `awk 'NR==8'`: tampilkan baris tertentu. `sed -n '3,5p'` untuk rentang
+- `cut -d',' -f1,3`: potong kolom dengan pemisah tetap. `awk -F','` untuk pemisah koma dengan kondisi
+- `tail -f`: ikuti file yang bertambah, hentikan dengan Ctrl+C
+- `diff -u lama baru`: beda dua file, `-` lama `+` baru
+- `jq '.kunci'`: ambil nilai dari JSON
