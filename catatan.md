@@ -28,3 +28,9 @@
 - `du -h --max-depth=1 <folder> | sort -hr | head`: cari folder terbesar
 - `top -b -n 1`, `ps aux --sort=-%mem`: proses paling berat
 - `2>/dev/null`: buang pesan error
+
+## awk: jebakan umum
+- `>` di dalam `print` = redirect ke file, bukan perbandingan. Taruh perbandingan di bagian kondisi: `awk '$5+0>10 {print $5}'`
+- `$5+0`: ubah teks seperti `56%` jadi angka 56
+- `NR!=1` melewati baris judul, `&&` artinya dan
+- `df -h /`: hanya partisi root
