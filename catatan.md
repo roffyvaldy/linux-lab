@@ -20,3 +20,11 @@
 - `tail -f`: ikuti file yang bertambah, hentikan dengan Ctrl+C
 - `diff -u lama baru`: beda dua file, `-` lama `+` baru
 - `jq '.kunci'`: ambil nilai dari JSON
+
+## Monitoring: CPU, memori, disk, proses
+- `uptime` + `nproc`: load average (1/5/15 menit) dibandingkan jumlah core
+- `free -h`: lihat kolom `available`, bukan `free`
+- `df -h`: ruang per partisi. `du -sh <folder>`: ukuran folder
+- `du -h --max-depth=1 <folder> | sort -hr | head`: cari folder terbesar
+- `top -b -n 1`, `ps aux --sort=-%mem`: proses paling berat
+- `2>/dev/null`: buang pesan error
