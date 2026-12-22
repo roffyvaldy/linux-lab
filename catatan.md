@@ -34,3 +34,10 @@
 - `$5+0`: ubah teks seperti `56%` jadi angka 56
 - `NR!=1` melewati baris judul, `&&` artinya dan
 - `df -h /`: hanya partisi root
+
+## Monitoring: jaringan, service, log
+- `ip -br addr`, `ip route`: IP dan rute. `ss -tuln`: port mendengarkan, `-p` (sudo) tampilkan prosesnya
+- `systemctl status/is-active <svc>`, `systemctl list-units --failed`
+- `journalctl -u <svc> -n 20`, `-p err -b`, `--since "1 hour ago"`, `-f` (follow)
+- Urutan cek: status → log → config
+- File penting: /var/log (auth, syslog, apt), /etc (ssh, hosts, resolv, fstab), /proc (info real-time), `last`, `dmesg`
