@@ -41,3 +41,10 @@
 - `journalctl -u <svc> -n 20`, `-p err -b`, `--since "1 hour ago"`, `-f` (follow)
 - Urutan cek: status → log → config
 - File penting: /var/log (auth, syslog, apt), /etc (ssh, hosts, resolv, fstab), /proc (info real-time), `last`, `dmesg`
+
+## Terbesar, terbanyak, terbaru = sort lalu head
+- `ls -lh <folder> | sort -k5 -hr | head -3`: -k5 kolom ukuran, -h baca K/M/G, -r terbesar dulu
+- `find ... -exec ls -lh {} \;` atau `find ... | xargs ls -lh`: sambung hasil find ke command lain
+- `find ... -printf '%s %p\n' | sort -nr | head`: cetak ukuran (byte) dan path sendiri
+- `ls`, `rm`, `cp` tidak membaca pipe, pakai `xargs`
+- Di awk, perbandingan angka butuh angka murni: ukuran dalam byte, bukan `39K`
