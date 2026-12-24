@@ -48,3 +48,12 @@
 - `find ... -printf '%s %p\n' | sort -nr | head`: cetak ukuran (byte) dan path sendiri
 - `ls`, `rm`, `cp` tidak membaca pipe, pakai `xargs`
 - Di awk, perbandingan angka butuh angka murni: ukuran dalam byte, bukan `39K`
+
+## cron
+- `crontab -e` edit, `crontab -l` lihat. Jangan `crontab -r` (hapus semua tanpa tanya)
+- Format: menit jam tanggal bulan hari-minggu command. `*/5` setiap 5, `1-5` rentang
+- Pakai jalur lengkap, environment cron minimal
+- `>> file 2>&1`: log stdout dan stderr (stderr diarahkan ke tempat stdout)
+- Zona waktu server (UTC): 07:00 WIB = jam 00 UTC
+- Cek: `journalctl -u cron`
+- `free -m` baris Mem: kolom 7 = available (bukan kolom 4 = free)
